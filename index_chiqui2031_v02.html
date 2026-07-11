@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9caf88">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chiqui 2031">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<title>Chiqui 2031</title>
+<style>
+:root{--bg:#f7f1e8;--card:#fffdf8;--text:#2c2a28;--muted:#7b7067;--green:#cfdcc4;--green2:#9caf88;--pink:#efd6d7;--line:#e5ddd2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#f7f1e8,#fffaf2);font-family:system-ui,-apple-system,sans-serif;color:var(--text)}
+.app{max-width:520px;margin:auto;padding:16px 14px 100px}.screen{display:none}.screen.active{display:block}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:19px;margin-bottom:14px;box-shadow:0 8px 22px rgba(80,60,40,.08)}
+h1{margin:0;font-size:30px}h2{margin:0 0 12px;font-size:21px}h3{margin:18px 0 10px}.muted,small{color:var(--muted)}
+.big{font-size:38px;font-weight:900;margin:12px 0 2px}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#ffffffaa;border:1px solid var(--line);border-radius:18px;padding:13px}.mini b{font-size:21px}
+.progress{height:17px;background:#ede6db;border-radius:999px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green2),#d8c17a);transition:.35s}
+input,select,button{width:100%;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;font-size:16px;background:white}
+button{border:0;background:var(--green2);color:white;font-weight:900;min-height:50px}.dark{background:#2c2a28}.soft{background:#c98996}.danger{background:#b86e6e}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:min(500px,calc(100% - 18px));background:#fffdf8;border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;box-shadow:0 8px 28px rgba(80,60,40,.18)}
+.tab{background:transparent;color:var(--muted);border-radius:17px;padding:9px 2px;font-size:10.5px;margin:0;min-height:46px}.tab.active{background:var(--green);color:#2c2a28}
+.house{height:220px;border-radius:24px;background:linear-gradient(#dce8d1,#f9f4ec);position:relative;overflow:hidden;border:1px solid var(--line);margin:12px 0}
+.ground{position:absolute;bottom:0;height:46px;background:#b9caa6;width:100%}.part{position:absolute;opacity:.1;transition:.4s}.part.on{opacity:1}
+.base{left:118px;bottom:46px;width:170px;height:20px;background:#94745f}.walls{left:128px;bottom:66px;width:150px;height:88px;background:#fffdf8;border:5px solid #2c2a28}.roof{left:108px;bottom:154px;width:190px;height:76px;background:#c98996;clip-path:polygon(50% 0,100% 100%,0 100%)}.door{left:188px;bottom:66px;width:36px;height:61px;background:#9caf88;border:4px solid #2c2a28}.window{left:234px;bottom:108px;width:30px;height:30px;background:#d8ecf0;border:4px solid #2c2a28}.plant{left:70px;bottom:46px;font-size:40px}.sofa{right:44px;bottom:46px;font-size:42px}.lamp{right:88px;bottom:98px;font-size:38px}
+.quote,.notice{background:#f3eadf;border-radius:18px;padding:13px;margin-top:12px;color:#6d6259}.entry{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:12px 0;gap:10px}.amount{font-weight:900}.chip{display:inline-block;padding:6px 9px;border-radius:999px;background:var(--pink);font-size:12px;margin-top:4px}.goal{margin:15px 0}.goal-head{display:flex;justify-content:space-between;gap:10px;font-weight:800}.empty{text-align:center;color:var(--muted);padding:16px 0}
+@media(max-width:390px){.actions,.grid{grid-template-columns:1fr}.tab{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="inicio" class="screen active">
+<div class="hero">
+<h1>🌿 Chiqui 2031</h1>
+<p class="muted">El proyecto de dos amigas: Chati & Chiqui.</p>
+<div class="house"><div class="ground"></div><div id="p1" class="part base"></div><div id="p2" class="part walls"></div><div id="p3" class="part roof"></div><div id="p4" class="part door"></div><div id="p5" class="part window"></div><div id="m1" class="part plant">🪴</div><div id="m2" class="part sofa">🛋️</div><div id="m3" class="part lamp">💡</div></div>
+<div class="big" id="totalHome">0 €</div><div class="label">Total para mi piso</div><div class="progress"><div id="homeBar" class="bar"></div></div><div id="homeText">0 % de 38.000 €</div>
+<div class="grid"><div class="mini"><div class="label">Ladrillos este mes</div><b id="baseMonth">0 €</b></div><div class="mini"><div class="label">Muebles este mes</div><b id="extraMonth">0 €</b></div></div>
+<h3>🏡 Cumplir un sueño</h3>
+<input id="homeSaveAmount" type="number" step="0.01" inputmode="decimal" placeholder="¿Cuánto quieres guardar?">
+<div class="actions"><button onclick="addSaving('base')">🧱 Colocar otro ladrillo</button><button class="soft" onclick="addSaving('extra')">🪴 Comprar un mueble</button></div>
+<div class="quote">La constancia construye. Las buenas decisiones convierten la casa en hogar.</div>
+</div>
+</section>
+
+<section id="apuntar" class="screen">
+<div class="card">
+<h2>➕ Apuntar gasto o ingreso</h2>
+<select id="movementType"><option value="gasto">Gasto</option><option value="ingreso">Ingreso personal</option></select>
+<input id="date" type="date">
+<input id="amount" type="number" step="0.01" inputmode="decimal" placeholder="Importe €">
+<select id="category"><option>🛒 Alimentación</option><option>☕ Café</option><option>🍽️ Cenas fuera</option><option>⛽ Gasolina</option><option>🏠 Casa</option><option>👕 Ropa</option><option>💊 Salud</option><option>📱 Suscripciones</option><option>🛍️ Compra impulsiva</option><option>💼 Ingreso</option><option>❓ Otro</option></select>
+<select id="project"><option>Normal</option><option>🌴 Vacaciones</option><option>🎄 Navidad</option><option>🎂 Cumpleaños</option><option>🏡 Piso</option></select>
+<input id="concept" placeholder="Detalle opcional">
+<select id="method"><option>💳 Tarjeta</option><option>💶 Efectivo</option><option>🏦 Banco</option></select>
+<button onclick="addMovement()">Guardar movimiento</button>
+</div>
+</section>
+
+<section id="mes" class="screen">
+<div class="card">
+<h2>📊 Mi mes</h2>
+<div class="grid"><div class="mini"><div class="label">Gastado</div><b id="spentMonth">0 €</b></div><div class="mini"><div class="label">Ingresado</div><b id="incomeMonth">0 €</b></div></div>
+<div id="summary"></div>
+<div id="opportunity" class="notice">Cuando tengamos más movimientos, aquí aparecerán oportunidades sin juzgarte.</div>
+</div>
+</section>
+
+<section id="negocio" class="screen">
+<div class="card">
+<h2>💅 Nails by Chiqui</h2><p class="muted">Mi fuente de ingresos.</p>
+<h3>Facturación de hoy</h3>
+<input id="bizIncome" type="number" step="0.01" inputmode="decimal" placeholder="Facturación €">
+<button onclick="addBusinessIncome()">Guardar facturación</button>
+<h3>Gasto del negocio</h3>
+<input id="bizExpenseAmount" type="number" step="0.01" inputmode="decimal" placeholder="Importe €">
+<select id="bizExpenseCategory"><option>🧾 Cuota de autónomos</option><option>🏛️ Seguridad Social</option><option>👩‍💼 Nóminas</option><option>🏢 Alquiler</option><option>⚡ Luz</option><option>💧 Agua</option><option>🌐 Internet y teléfono</option><option>🏦 Gestoría</option><option>🛡️ Seguros</option><option>💻 Booksy / programas</option><option>💅 Material</option><option>📚 Formación</option><option>🛠️ Reparaciones</option><option>🪑 Mobiliario</option><option>📦 Otras compras</option></select>
+<input id="bizExpenseNote" placeholder="Detalle opcional">
+<button class="dark" onclick="addBusinessExpense()">Guardar gasto del negocio</button>
+</div>
+<div class="card">
+<h2>📈 Resumen del negocio</h2>
+<div class="grid"><div class="mini"><div class="label">Facturación mes</div><b id="bizMonthIncome">0 €</b></div><div class="mini"><div class="label">Gastos mes</div><b id="bizMonthExpenses">0 €</b></div></div>
+<div class="mini" style="margin-top:10px"><div class="label">Resultado aproximado</div><b id="bizMonthResult">0 €</b></div>
+<div id="bizSummary"></div>
+<div class="notice">A final de mes veremos qué gastos se pueden ajustar y qué parte podría convertirse en muebles.</div>
+</div>
+</section>
+
+<section id="diario" class="screen">
+<div class="card"><h2>📝 Diario personal</h2><div id="list" class="empty">Todavía no has apuntado nada.</div></div>
+<div class="card"><h2>💅 Diario del negocio</h2><div id="bizList" class="empty">Todavía no hay movimientos del negocio.</div><button class="danger" onclick="exportData()">Guardar copia de seguridad</button></div>
+</section>
+
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showScreen('inicio',this)">🏡 Inicio</button>
+<button class="tab" onclick="showScreen('apuntar',this)">➕ Apuntar</button>
+<button class="tab" onclick="showScreen('mes',this)">📊 Mes</button>
+<button class="tab" onclick="showScreen('negocio',this)">💅 Negocio</button>
+<button class="tab" onclick="showScreen('diario',this)">📝 Diario</button>
+</div>
+
+<script>
+const GOAL=38000;
+let movements=JSON.parse(localStorage.getItem("chiqui_movements")||"[]");
+let savings=JSON.parse(localStorage.getItem("chiqui_savings")||"[]");
+let business=JSON.parse(localStorage.getItem("chiqui_business")||"[]");
+date.valueAsDate=new Date();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js").catch(()=>{});}
+function euro(n){return Number(n||0).toLocaleString("es-ES",{style:"currency",currency:"EUR"});}
+function today(){return new Date().toISOString().slice(0,10);}
+function currentMonth(x){const d=new Date(x.date+"T12:00:00"),n=new Date();return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();}
+function closeKeyboard(){if(document.activeElement)document.activeElement.blur();}
+function showScreen(id,btn){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));btn.classList.add("active");render();}
+function addSaving(type){const amount=Number(homeSaveAmount.value);if(!amount){alert("Pon la cantidad que quieres guardar 💚");return;}savings.unshift({date:today(),amount,type});localStorage.setItem("chiqui_savings",JSON.stringify(savings));homeSaveAmount.value="";closeKeyboard();render();alert(type==="base"?"🧱 Otro ladrillo colocado.":"🪴 Tu hogar acaba de ganar un detalle nuevo.");}
+function addMovement(){const amount=Number(document.getElementById("amount").value),category=document.getElementById("category").value,concept=document.getElementById("concept").value.trim()||category.replace(/^[^\s]+\s/,"");if(!date.value){alert("Falta la fecha.");return;}if(!amount){alert("Falta el importe.");return;}movements.unshift({type:movementType.value,date:date.value,amount,category,project:project.value,method:method.value,concept});localStorage.setItem("chiqui_movements",JSON.stringify(movements));document.getElementById("amount").value="";concept.value="";closeKeyboard();render();alert("Guardado 💚");}
+function addBusinessIncome(){const amount=Number(bizIncome.value);if(!amount){alert("Pon la facturación de hoy.");return;}business.unshift({date:today(),kind:"ingreso",amount,category:"Facturación",note:"Facturación diaria"});localStorage.setItem("chiqui_business",JSON.stringify(business));bizIncome.value="";closeKeyboard();render();alert("💅 Facturación guardada.");}
+function addBusinessExpense(){const amount=Number(bizExpenseAmount.value),category=bizExpenseCategory.value,note=bizExpenseNote.value.trim()||category.replace(/^[^\s]+\s/,"");if(!amount){alert("Pon el importe del gasto.");return;}business.unshift({date:today(),kind:"gasto",amount,category,note});localStorage.setItem("chiqui_business",JSON.stringify(business));bizExpenseAmount.value="";bizExpenseNote.value="";closeKeyboard();render();alert("Gasto del negocio guardado.");}
+function exportData(){const data=JSON.stringify({movements,savings,business,exportedAt:new Date().toISOString()},null,2),blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="copia-chiqui2031.json";a.click();URL.revokeObjectURL(url);}
+function render(){
+const total=savings.reduce((a,b)=>a+b.amount,0),base=savings.filter(s=>s.type==="base"&&currentMonth(s)).reduce((a,b)=>a+b.amount,0),extra=savings.filter(s=>s.type==="extra"&&currentMonth(s)).reduce((a,b)=>a+b.amount,0),pct=Math.min(100,total/GOAL*100);
+totalHome.textContent=euro(total);homeBar.style.width=pct+"%";homeText.textContent=pct.toFixed(1)+" % de 38.000 €";baseMonth.textContent=euro(base);extraMonth.textContent=euro(extra);
+["p1","p2","p3","p4","p5"].forEach((id,i)=>document.getElementById(id).classList.toggle("on",pct>=[1,3,6,10,15][i]));["m1","m2","m3"].forEach((id,i)=>document.getElementById(id).classList.toggle("on",extra>=[25,75,150][i]));
+const month=movements.filter(currentMonth),spent=month.filter(x=>x.type==="gasto").reduce((a,b)=>a+b.amount,0),income=month.filter(x=>x.type==="ingreso").reduce((a,b)=>a+b.amount,0);spentMonth.textContent=euro(spent);incomeMonth.textContent=euro(income);
+const cats={};month.filter(x=>x.type==="gasto").forEach(x=>{const k=x.project!=="Normal"?x.project:x.category;cats[k]=(cats[k]||0)+x.amount;});summary.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="goal"><div class="goal-head"><span>${k}</span><span>${euro(v)}</span></div><div class="progress"><div class="bar" style="width:${Math.min(100,v/(spent||1)*100)}%"></div></div></div>`).join("")||`<div class="empty">Todavía no hay gastos este mes.</div>`;
+const possible=month.filter(x=>x.type==="gasto"&&["☕ Café","🍽️ Cenas fuera","🛍️ Compra impulsiva","📱 Suscripciones"].includes(x.category)).reduce((a,b)=>a+b.amount,0);opportunity.innerHTML=possible?`💚 Hemos encontrado <b>${euro(possible)}</b> en cafés, cenas, compras impulsivas o suscripciones. Al final de mes veremos qué parte te apetece convertir en muebles.`:`Cuando tengamos más movimientos, aquí aparecerán oportunidades sin juzgarte.`;
+list.className=movements.length?"":"empty";list.innerHTML=movements.length?movements.map(x=>`<div class="entry"><div><b>${x.concept}</b><br><small>${x.date} · ${x.project!=="Normal"?x.project:x.category} · ${x.method}</small><br><span class="chip">${x.type==="gasto"?"Gasto":"Ingreso"}</span></div><div class="amount">${x.type==="gasto"?"−":"+"}${euro(x.amount)}</div></div>`).join(""):"Todavía no has apuntado nada.";
+const bm=business.filter(currentMonth),bi=bm.filter(x=>x.kind==="ingreso").reduce((a,b)=>a+b.amount,0),be=bm.filter(x=>x.kind==="gasto").reduce((a,b)=>a+b.amount,0);bizMonthIncome.textContent=euro(bi);bizMonthExpenses.textContent=euro(be);bizMonthResult.textContent=euro(bi-be);
+const bc={};bm.filter(x=>x.kind==="gasto").forEach(x=>bc[x.category]=(bc[x.category]||0)+x.amount);bizSummary.innerHTML=Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="goal"><div class="goal-head"><span>${k}</span><span>${euro(v)}</span></div><div class="progress"><div class="bar" style="width:${Math.min(100,v/(be||1)*100)}%"></div></div></div>`).join("")||`<div class="empty">Todavía no hay gastos del negocio este mes.</div>`;
+bizList.className=business.length?"":"empty";bizList.innerHTML=business.length?business.map(x=>`<div class="entry"><div><b>${x.note}</b><br><small>${x.date} · ${x.category}</small><br><span class="chip">${x.kind==="ingreso"?"Facturación":"Gasto negocio"}</span></div><div class="amount">${x.kind==="ingreso"?"+":"−"}${euro(x.amount)}</div></div>`).join(""):"Todavía no hay movimientos del negocio.";
+}
+render();
+</script>
+</body>
+</html>
